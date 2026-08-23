@@ -25,11 +25,11 @@ const handlePageLoad = function (e) {
   view.InsertIntoWeatherContainer({ msg });
 };
 
-const handleSearchInput = function (e) {
-  /** @type {HTMLInputElement} */
-  const input = e.target;
-  input.reportValidity();
-};
+// const handleSearchInput = function (e) {
+//   /** @type {HTMLInputElement} */
+//   const input = e.target;
+//   input.reportValidity();
+// };
 
 const handleFormSubmit = async function (e) {
   e.preventDefault();
@@ -54,17 +54,19 @@ const handleFormSubmit = async function (e) {
 
     view.displayWeatherData(weatherData);
   } catch (e) {
+    view.changeBodyColor("red");
     view.InsertIntoWeatherContainer({ msg: e.message });
     console.log(e);
   } finally {
     // stop spinner from loading
     view.stopSpinner(spinner);
+    formEl.reset();
   }
 };
 
 const init = function () {
   view.addPageLoadHandler(handlePageLoad);
-  view.addSearchInputHandler(handleSearchInput, "blur");
+  // view.addSearchInputHandler(handleSearchInput, "blur");
   view.addFormSubmitHandler(handleFormSubmit);
 };
 

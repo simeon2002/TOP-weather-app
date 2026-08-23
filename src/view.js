@@ -11,10 +11,16 @@ const formEl = document.querySelector("form");
  */
 const displayWeatherData = function (data) {
   clearWeatherDisplay();
+  if (data.avgTemp >= 25) changeBodyColor("lightgreen");
+  else changeBodyColor("lightblue");
 
   const listEl = generateWeatherListEl(data);
 
   InsertIntoWeatherContainer({ el: listEl });
+};
+
+const changeBodyColor = function (color) {
+  document.querySelector(".app-container").style.backgroundColor = color;
 };
 
 const generateWeatherListEl = function (data) {
@@ -153,4 +159,5 @@ export default {
   addFormSubmitHandler,
   showSpinner,
   stopSpinner,
+  changeBodyColor,
 };
