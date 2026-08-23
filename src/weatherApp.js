@@ -6,8 +6,11 @@ let weatherData = {};
  */
 const fetchWeatherData = async function (location) {
   try {
+    /** @type {PlainDate} */
+    const currentDate = Temporal.Now.plainDateISO();
+
     const response = await fetch(
-      `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/2026-08-22?key=FM6M93S8VRGNRXG3LUCNZXLNL&include=current&unitGroup=metric`,
+      `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}/${currentDate.toString()}?key=FM6M93S8VRGNRXG3LUCNZXLNL&include=current&unitGroup=metric`,
     );
 
     if (!response.ok) {
