@@ -1,3 +1,5 @@
+let weatherData = {};
+
 /**
  * Fetch and parse weather data from API
  * @param {string} location location to look up data for (country, location, coordinates)
@@ -14,9 +16,9 @@ const fetchWeatherData = async function (location) {
       );
     }
 
-    const weatherData = await response.json();
+    const data = await response.json();
 
-    return weatherData;
+    return data;
   } catch (e) {
     console.log(e.message);
     throw e;
@@ -122,4 +124,5 @@ export default {
   fetchWeatherData,
   parseWeatherData,
   convertUnits,
+  weatherData,
 };

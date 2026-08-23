@@ -115,8 +115,24 @@ body {
 
 form {
   display: flex;
-  max-width: 40rem;
-  margin: 0 auto;
+  gap: var(--space-300);
+  width: 100%;
+}
+
+.search-bar {
+  display: flex;
+  flex: 3;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 /* clears the 'X' from Chrome */
@@ -127,12 +143,11 @@ input[type="search"]::-webkit-search-results-decoration {
   display: none;
 }
 
-input {
-  /* flex: 1; */
+input[type="search"] {
+  flex: 1;
   appearance: none;
   border-radius: 5px 0 0 5px;
   border: none;
-  width: 40rem;
   padding: var(--space-50) var(--space-100);
   outline: none;
 }

@@ -4,6 +4,7 @@ import "spin.js/spin.css";
 const weatherContainer = document.querySelector(".weather-container");
 const searchInput = document.querySelector('input[type = "search"]');
 const formEl = document.querySelector("form");
+const imperialUnitsCheckbox = document.querySelector('input[type="checkbox"]');
 
 /**
  * Display weather data for a location
@@ -151,12 +152,17 @@ const addFormSubmitHandler = function (handler) {
   formEl.addEventListener("submit", handler);
 };
 
+const addImperialUnitCheckboxClickHandler = function (handler) {
+  imperialUnitsCheckbox.addEventListener("click", handler);
+};
+
 export default {
   displayWeatherData,
   InsertIntoWeatherContainer,
   addPageLoadHandler,
   addSearchInputHandler,
   addFormSubmitHandler,
+  addImperialUnitCheckboxClickHandler,
   showSpinner,
   stopSpinner,
   changeBodyColor,

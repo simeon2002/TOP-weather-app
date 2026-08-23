@@ -10,13 +10,23 @@
       <div class="container">
         <div class="form-container">
           <form novalidate>
-            <input
-              type="search"
-              placeholder="Type in a location"
-              name="location"
-              required
-            />
-            <button type="submit">Search</button>
+            <div class="search-bar">
+              <input
+                type="search"
+                placeholder="Type in a location"
+                name="location"
+                required
+              />
+              <button type="submit">Search</button>
+            </div>
+            <div class="checkbox-container">
+              <label for="imperial-units">Show imperial units:</label>
+              <input
+                type="checkbox"
+                id="imperial-units"
+                name="imperial-units"
+              />
+            </div>
           </form>
         </div>
         <div class="weather-container">

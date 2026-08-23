@@ -21,7 +21,7 @@ import weatherApp from "./weatherApp.js";
 
 const handlePageLoad = function (e) {
   // dipslay weather data with simple message
-  const msg = "Insert a location to view its weather conditions for today.";
+  const msg = "Search a location to view its weather conditions for today.";
   view.InsertIntoWeatherContainer({ msg });
 };
 
@@ -50,9 +50,9 @@ const handleFormSubmit = async function (e) {
   try {
     const weatherUnparsed = await app.fetchWeatherData(location);
 
-    const weatherData = app.parseWeatherData(weatherUnparsed);
+    app.weatherData = app.parseWeatherData(weatherUnparsed);
 
-    view.displayWeatherData(weatherData);
+    view.displayWeatherData(app.weatherData);
   } catch (e) {
     view.changeBodyColor("red");
     view.InsertIntoWeatherContainer({ msg: e.message });
@@ -64,10 +64,16 @@ const handleFormSubmit = async function (e) {
   }
 };
 
+const handleImperialUnitClick = function (e) {
+  const checkboxEl = e.target;
+  console.log(checkboxEl);
+};
+
 const init = function () {
   view.addPageLoadHandler(handlePageLoad);
   // view.addSearchInputHandler(handleSearchInput, "blur");
   view.addFormSubmitHandler(handleFormSubmit);
+  view.addImperialUnitCheckboxClickHandler(handleImperialUnitClick);
 };
 
 init();
