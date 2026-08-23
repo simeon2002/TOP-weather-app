@@ -72,7 +72,11 @@ const parseWeatherData = function (weatherData) {
  */
 const convertUnits = function (data) {
   const timeKeyValMapping = Object.entries(data)
-    .filter(([key, value]) => key.includes("temp") || key.includes("feels"))
+    .filter(
+      ([key, value]) =>
+        key.toLowerCase().includes("temp") ||
+        key.toLowerCase().includes("feels"),
+    )
     .map(([timeKey, value]) => [
       timeKey,
       data.units === "metric" ? convertCtoF(value) : convertFtoC(value),
@@ -109,7 +113,7 @@ const convertFtoC = function (temperatureF) {
     console.error(err);
   }
 
-  return Number(Math.round((temperatureF - 32) / 9 / 5 + "e2") + "e-2");
+  return Number(Math.round(((temperatureF - 32) / 9) * 5 + "e1") + "e-1");
 };
 
 const convertKmToMiles = function (speedKm) {
@@ -117,7 +121,7 @@ const convertKmToMiles = function (speedKm) {
 };
 
 const convertMilesToKm = function (speedMiles) {
-  return Number(Math.round(speedMiles / 0.621371 + "e1") + "e-2");
+  return Number(Math.round(speedMiles / 0.621371 + "e1") + "e-1");
 };
 
 export default {

@@ -67,6 +67,11 @@ const handleFormSubmit = async function (e) {
 const handleImperialUnitClick = function (e) {
   const checkboxEl = e.target;
   console.log(checkboxEl);
+  const imperialChecked = e.target.checked;
+
+  app.weatherData = app.convertUnits(app.weatherData);
+
+  view.displayWeatherData(app.weatherData);
 };
 
 const init = function () {
