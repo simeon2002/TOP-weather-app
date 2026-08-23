@@ -2,17 +2,23 @@ import "./styles.css";
 import app from "./weatherApp.js";
 import view from "./view.js";
 
-console.log("loading data...");
+// console.log("loading data...");
 
-const weatherDataUnparsed = await app.fetchWeatherData(
-  "sportlaan 48 belgie vrasene",
-);
-console.log(weatherData);
+// const weatherDataUnparsed = await app.fetchWeatherData(
+//   "sportlaan 48 belgie vrasene",
+// );
 
-const weatherData = app.parseWeatherData(weatherData);
+// const weatherData = app.parseWeatherData(weatherDataUnparsed);
 
-const weatherDataImperial = app.convertUnits(parsedWeatherData);
+// const weatherDataImperial = app.convertUnits(weatherData);
 
-view.displayWeatherData(weatherDataImperial);
+// view.displayWeatherData(weatherDataImperial);
 
-console.log("data loaded.");
+// console.log("data loaded.");
+
+// APP CONTROLLER
+const init = function () {
+  document.addEventListener("DOMContentLoaded", handlePageLoad);
+};
+
+const handlePageLoad = function (e) {};

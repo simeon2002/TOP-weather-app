@@ -92,6 +92,9 @@
 /********************************************/
 /* SPECIFIC STYLES */
 /********************************************/
+input[type="search"]:not(:focus, :active)::-webkit-search-cancel-button {
+  display: none;
+}
 
 /********************************************/
 /* REUSABLE COMPONENTS */
