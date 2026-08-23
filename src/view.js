@@ -10,33 +10,73 @@ const formEl = document.querySelector("form");
  * @param {Object} param0 weather data object
  */
 const displayWeatherData = function (data) {
-  console.log(data);
   clearWeatherDisplay();
 
   const listEl = generateWeatherListEl(data);
 
-  InsertIntoWeatherContainer(listEl);
+  InsertIntoWeatherContainer({ el: listEl });
 };
 
 const generateWeatherListEl = function (data) {
+  const keyItemMapping = {
+    resolvedAddress: {
+      name: "resolved address",
+    },
+    datetime: {
+      name: "date",
+    },
+    tempmax: {
+      name: "maximum temperature",
+      unit: data.units === "metric" ? "°C" : "°F",
+    },
+    tempmin: {
+      name: "minimum temperature",
+      unit: data.units === "metric" ? "°C" : "°F",
+    },
+    avgTemp: {
+      name: "average temperature",
+      unit: data.units === "metric" ? "°C" : "°F",
+    },
+    feelslike: {
+      name: "Feels like",
+      unit: data.units === "metric" ? "°C" : "°F",
+    },
+    pressure: {
+      name: "pressure",
+      unit: "hPa",
+    },
+    windspeed: {
+      name: "wind speed",
+      unit: data.units === "metric" ? "km/h" : "mi/h",
+    },
+    humidity: {
+      unit: "%",
+    },
+  };
+
   /** @type {HTMLElement} */
   const listEl = document.createElement("ul");
   listEl.classList.add("weather-list");
 
   Object.entries(data).forEach(([key, value]) => {
-    const html = generateWeahterItemMarkup([key, value]);
+    if (key === "units") return;
+    const html = generateWeahterItemMarkup([key, value], keyItemMapping);
     listEl.insertAdjacentHTML("beforeend", html);
   });
-  console.log(listEl);
 
   return listEl;
 };
 
-const generateWeahterItemMarkup = function ([key, value]) {
+const generateWeahterItemMarkup = function ([key, value], keyItemMapping) {
+  const itemMapping = keyItemMapping?.[key];
+  const itemTitle = itemMapping?.name ?? key;
+  const itemUnit = itemMapping?.unit ?? "";
+  const itemValue = value;
+
   const html = `
     <li class="weather-list__item">
-      <span class="list__item-title">${key}:</span>
-      <span class="list__item-value">${value} km/h</span>
+      <span class="list__item-title">${itemTitle}:</span>
+      <span class="list__item-value">${itemValue} ${itemUnit}</span>
     </li>
 `;
   return html;
@@ -51,7 +91,6 @@ const InsertIntoWeatherContainer = function ({ msg, el }) {
     weatherContainer.appendChild(pEl);
     pEl.style.setProperty("color", "var(--clr-gray-700)");
   }
-
   if (el) weatherContainer.appendChild(el);
 };
 
