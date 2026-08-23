@@ -6,20 +6,31 @@
     <title>Weather App</title>
   </head>
   <body>
-    <form novalidate>
-      <input
-        type="search"
-        placeholder='Type in a location ("longitude, latitude" | "location", "address", "country"'
-        )
-      />
-      <button type="submit">Search</button>
-    </form>
-    <div class="weahter-container">
-      <ul class="weather">
-        <li class="weather__item">test: 500 km/h</li>
-        <li class="weather__item">test: 500 km/h</li>
-        <li class="weather__item">test: 500 km/h</li>
-      </ul>
-    </div>
+    <main class="app-container">
+      <div class="container">
+        <div class="form-container">
+          <form novalidate>
+            <input type="search" placeholder="Type in a location" ) />
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <div class="weather-container">
+          <ul class="weather-list">
+            <li class="weather-list__item">
+              <span class="list__item-title">test:</span>
+              <span class="list__item-value">500 km/h</span>
+            </li>
+            <li class="weather-list__item">
+              <span class="list__item-title">test:</span>
+              <span class="list__item-value">500 km/h</span>
+            </li>
+            <li class="weather-list__item">
+              <span class="list__item-title">test:</span>
+              <span class="list__item-value">500 km/h</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
   </body>
 </html>
