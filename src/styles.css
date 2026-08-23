@@ -162,7 +162,8 @@ button {
 }
 
 .weather-container {
-  padding: var(--space-400);
+  position: relative;
+  padding: var(--space-600);
   background-color: var(--clr-gray-100);
   border-radius: 9px;
   color: var(--clr-gray-900);

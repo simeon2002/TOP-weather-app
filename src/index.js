@@ -1,6 +1,7 @@
 import "./styles.css";
 import app from "./weatherApp.js";
 import view from "./view.js";
+import weatherApp from "./weatherApp.js";
 
 // console.log("loading data...");
 
@@ -17,8 +18,54 @@ import view from "./view.js";
 // console.log("data loaded.");
 
 // APP CONTROLLER
-const init = function () {
-  document.addEventListener("DOMContentLoaded", handlePageLoad);
+
+const handlePageLoad = function (e) {
+  // dipslay weather data with simple message
+  const msg = "Insert a location to view its weather conditions for today.";
+  view.InsertIntoWeatherContainer({ msg });
 };
 
-const handlePageLoad = function (e) {};
+const handleSearchInput = function (e) {
+  /** @type {HTMLInputElement} */
+  const input = e.target;
+  input.reportValidity();
+};
+
+const handleFormSubmit = async function (e) {
+  e.preventDefault();
+  const formEl = e.target;
+
+  if (!formEl.checkValidity()) {
+    formEl.reportValidity();
+    return;
+  }
+
+  const formData = new FormData(formEl);
+  const location = formData.get("location");
+
+  // show spinner
+  const spinner = view.showSpinner();
+
+  // fetch and parse data
+  try {
+    const weatherUnparsed = await app.fetchWeatherData(location);
+
+    const weatherData = app.parseWeatherData(weatherUnparsed);
+
+    view.displayWeatherData(weatherData);
+  } catch (e) {
+    view.InsertIntoWeatherContainer({ msg: e.message });
+    console.log(e);
+  } finally {
+    // stop spinner from loading
+    view.stopSpinner(spinner);
+  }
+};
+
+const init = function () {
+  view.addPageLoadHandler(handlePageLoad);
+  view.addSearchInputHandler(handleSearchInput, "blur");
+  view.addFormSubmitHandler(handleFormSubmit);
+};
+
+init();

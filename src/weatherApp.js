@@ -9,7 +9,9 @@ const fetchWeatherData = async function (location) {
     );
 
     if (!response.ok) {
-      throw new Error(`${response.status}: ${response.statusText}`);
+      throw new Error(
+        `Error ${response.status}: ${JSON.stringify(location)} does not exist`,
+      );
     }
 
     const weatherData = await response.json();
@@ -17,6 +19,7 @@ const fetchWeatherData = async function (location) {
     return weatherData;
   } catch (e) {
     console.log(e.message);
+    throw e;
   }
 };
 

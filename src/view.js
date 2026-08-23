@@ -1,9 +1,117 @@
+import { Spinner } from "spin.js";
+import "spin.js/spin.css";
+
+const weatherContainer = document.querySelector(".weather-container");
+const searchInput = document.querySelector('input[type = "search"]');
+const formEl = document.querySelector("form");
+
 /**
  * Display weather data for a location
  * @param {Object} param0 weather data object
  */
-const displayWeatherData = function ({ ...data }) {
-  console.table(data);
+const displayWeatherData = function (data) {
+  console.log(data);
+  clearWeatherDisplay();
+
+  const listEl = generateWeatherListEl(data);
+
+  InsertIntoWeatherContainer(listEl);
 };
 
-export default { displayWeatherData };
+const generateWeatherListEl = function (data) {
+  /** @type {HTMLElement} */
+  const listEl = document.createElement("ul");
+  listEl.classList.add("weather-list");
+
+  Object.entries(data).forEach(([key, value]) => {
+    const html = generateWeahterItemMarkup([key, value]);
+    listEl.insertAdjacentHTML("beforeend", html);
+  });
+  console.log(listEl);
+
+  return listEl;
+};
+
+const generateWeahterItemMarkup = function ([key, value]) {
+  const html = `
+    <li class="weather-list__item">
+      <span class="list__item-title">${key}:</span>
+      <span class="list__item-value">${value} km/h</span>
+    </li>
+`;
+  return html;
+};
+
+const InsertIntoWeatherContainer = function ({ msg, el }) {
+  clearWeatherDisplay();
+
+  if (msg) {
+    const pEl = document.createElement("p");
+    pEl.textContent = msg;
+    weatherContainer.appendChild(pEl);
+    pEl.style.setProperty("color", "var(--clr-gray-700)");
+  }
+
+  if (el) weatherContainer.appendChild(el);
+};
+
+const clearWeatherDisplay = function () {
+  weatherContainer.innerHTML = "";
+};
+
+const showSpinner = function () {
+  clearWeatherDisplay();
+
+  var opts = {
+    lines: 8, // The number of lines to draw
+    length: 30, // The length of each line
+    width: 10, // The line thickness
+    radius: 20, // The radius of the inner circle
+    scale: 0.5, // Scales overall size of the spinner
+    corners: 1, // Corner roundness (0..1)
+    speed: 1, // Rounds per second
+    rotate: 0, // The rotation offset
+    animation: "spinner-line-fade-quick", // The CSS animation name for the lines
+    direction: 1, // 1: clockwise, -1: counterclockwise
+    color: "#5c4242", // CSS color or array of colors
+    fadeColor: "transparent", // CSS color or array of colors
+    top: "50%", // Top position relative to parent
+    left: "50%", // Left position relative to parent
+    shadow: "0 0 1px transparent", // Box-shadow for the lines
+    zIndex: 2000000000, // The z-index (defaults to 2e9)
+    className: "spinner", // The CSS class to assign to the spinner
+    position: "absolute", // Element positioning
+  };
+
+  const spinner = new Spinner(opts);
+  console.log(spinner);
+  spinner.spin(weatherContainer);
+
+  return spinner;
+};
+
+const stopSpinner = function (spinner) {
+  spinner.stop();
+};
+
+const addPageLoadHandler = function (handler) {
+  document.addEventListener("DOMContentLoaded", handler);
+};
+
+const addSearchInputHandler = function (handler, eventType = "input") {
+  searchInput.addEventListener("blur", handler);
+};
+
+const addFormSubmitHandler = function (handler) {
+  formEl.addEventListener("submit", handler);
+};
+
+export default {
+  displayWeatherData,
+  InsertIntoWeatherContainer,
+  addPageLoadHandler,
+  addSearchInputHandler,
+  addFormSubmitHandler,
+  showSpinner,
+  stopSpinner,
+};
