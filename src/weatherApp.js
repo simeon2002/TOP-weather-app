@@ -48,17 +48,46 @@ const parseWeatherData = function (weatherData) {
     description,
     tempmax,
     tempmin,
-    temp: avgTemp,
+    avgTemp,
     feelslike,
     humidity,
     pressure,
     sunrise,
     sunset,
     windspeed,
+    units: "metric",
   };
 };
 
-const convertUnits = function ({ ...data }, unit = "metric") {};
+/**
+ * Convert from metric to imperial and vice versa
+ * @param {Object} param0 data
+ * @param {string} unit unit to convert to
+ * @returns
+ */
+const convertUnits = function (data) {
+  const timeKeyValMapping = Object.entries(data)
+    .filter(([key, value]) => key.includes("temp") || key.includes("feels"))
+    .map(([timeKey, value]) => [
+      timeKey,
+      data.units === "metric" ? convertCtoF(value) : convertFtoC(value),
+    ]);
+  const windspeed =
+    data.units === "metric"
+      ? convertKmToMiles(data.windspeed)
+      : convertMilesToKm(data.windspeed);
+
+  const units = data.units === "metric" ? "imperial" : "metric";
+
+  const dataNew = {
+    ...data,
+    ...Object.fromEntries(timeKeyValMapping),
+    windspeed,
+    units,
+  };
+
+  return dataNew;
+};
 
 const convertCtoF = function (temperatureC) {
   if (!Number.isFinite(temperatureC)) {
@@ -66,7 +95,28 @@ const convertCtoF = function (temperatureC) {
     console.error(err);
   }
 
-  return (temperatureC * 9) / 5 + 32;
+  return Number(Math.round((temperatureC * 9) / 5 + 32 + "e1") + "e-1");
 };
 
-export default { fetchWeatherData, parseWeatherData };
+const convertFtoC = function (temperatureF) {
+  if (!Number.isFinite(temperatureF)) {
+    const err = new Error("provide a valid number please.");
+    console.error(err);
+  }
+
+  return Number(Math.round((temperatureF - 32) / 9 / 5 + "e2") + "e-2");
+};
+
+const convertKmToMiles = function (speedKm) {
+  return Number(Math.round(speedKm * 0.621371 + "e1") + "e-1");
+};
+
+const convertMilesToKm = function (speedMiles) {
+  return Number(Math.round(speedMiles / 0.621371 + "e1") + "e-2");
+};
+
+export default {
+  fetchWeatherData,
+  parseWeatherData,
+  convertUnits,
+};

@@ -4,11 +4,15 @@ import view from "./view.js";
 
 console.log("loading data...");
 
-const weatherData = await app.fetchWeatherData("sportlaan 48 belgie vrasene");
+const weatherDataUnparsed = await app.fetchWeatherData(
+  "sportlaan 48 belgie vrasene",
+);
 console.log(weatherData);
 
-const parsedWeatherData = app.parseWeatherData(weatherData);
+const weatherData = app.parseWeatherData(weatherData);
 
-view.displayWeatherData(parsedWeatherData);
+const weatherDataImperial = app.convertUnits(parsedWeatherData);
+
+view.displayWeatherData(weatherDataImperial);
 
 console.log("data loaded.");
